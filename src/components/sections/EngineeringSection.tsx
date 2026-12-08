@@ -45,10 +45,10 @@ export default function EngineeringSection() {
           <div className="pt-2">
             <a
               href="#"
-              className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-md border border-neutral-800 bg-[#141416] hover:bg-neutral-800 text-neutral-300 hover:text-white text-xs font-semibold tracking-wider transition-all duration-200 active:scale-95 group"
+              className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-md border border-neutral-800  bg-neutral-800 text-neutral-300 hover:text-white text-xs font-semibold tracking-wider transition-all duration-200 active:scale-95 group"
             >
-              <FileText className="w-4 h-4 text-neutral-400 group-hover:text-[#eab308] transition-colors" />
-              <span>DOWNLOAD CURRICULUM VITAE (PDF)</span>
+              <FileText className="w-4 h-4  text-[#eab308] transition-colors" />
+              <span>DOWNLOAD RESUME</span>
               <span className="text-[#eab308] text-sm">↗</span>
             </a>
           </div>

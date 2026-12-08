@@ -14,7 +14,7 @@ export default function ContactSection() {
   });
   const [status, setStatus] = useState("");
 
-  const emailText = "alexander@levin-systems.io";
+  const emailText = "nkk16608@gmail.com";
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(emailText);

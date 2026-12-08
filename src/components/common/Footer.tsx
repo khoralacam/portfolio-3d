@@ -61,7 +61,7 @@ export default function Footer() {
 
             {/* LinkedIn */}
             <a
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/mohammad-naushad-a7642124a/"
               target="_blank"
               rel="noopener noreferrer"
               className="w-10 h-10 rounded-lg border border-neutral-800 bg-[#121214] hover:border-[#eab308] hover:text-[#eab308] flex items-center justify-center text-neutral-400 transition-all group"

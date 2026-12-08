@@ -11,7 +11,7 @@ const navItems = [
   { name: "STACK", href: "#stack" },
   { name: "PROJECTS", href: "#projects" },
   { name: "CODE LAB", href: "#codelab" },
-  { name: "AI VISION", href: "#aivision" },
+  // { name: "AI VISION", href: "#aivision" },
   { name: "3D GAMES", href: "#games" },
 ];
 
