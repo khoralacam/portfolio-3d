@@ -11,7 +11,7 @@
 \</p>
 
 \<p align="center">
-&#x20; \<a href="YOUR_LIVE_PORTFOLIO_URL">🌐 Live Portfolio\</a> •
+&#x20; \<a href="https://portfolio-3d-wine-five.vercel.app/">🌐 Live Portfolio\</a> •
 &#x20; \<a href="YOUR_GITHUB_PROFILE_URL">💻 GitHub Profile\</a> •
 &#x20; \<a href="YOUR_LINKEDIN_URL">🔗 LinkedIn\</a>
 \</p>
