@@ -48,7 +48,7 @@ export default function Footer() {
 
             {/* Twitter / X */}
             <a
-              href="https://twitter.com"
+              href="https://x.com/nkkhan74388315"
               target="_blank"
               rel="noopener noreferrer"
               className="w-10 h-10 rounded-lg border border-neutral-800 bg-[#121214] hover:border-[#eab308] hover:text-[#eab308] flex items-center justify-center text-neutral-400 transition-all group"
