@@ -26,7 +26,7 @@ export default function Footer() {
               SYSTEM // FOOTER NODE
             </div>
             <div className="text-xl font-black tracking-tight text-white uppercase">
-              ALEXANDER LEVIN <span className="text-[#eab308]">SYS</span>
+              Mohammad Naushad <span className="text-[#eab308]">SYS</span>
             </div>
           </div>
 
@@ -35,7 +35,7 @@ export default function Footer() {
             
             {/* GitHub */}
             <a
-              href="https://github.com"
+              href="https://github.com/khoralacam"
               target="_blank"
               rel="noopener noreferrer"
               className="w-10 h-10 rounded-lg border border-neutral-800 bg-[#121214] hover:border-[#eab308] hover:text-[#eab308] flex items-center justify-center text-neutral-400 transition-all group"
@@ -90,7 +90,7 @@ export default function Footer() {
         <div className="pt-8 border-t border-neutral-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
           
           <div>
-            © 2026 ALEXANDER LEVIN. ALL RIGHTS RESERVED.
+            © 2026 Mohammad Naushad . ALL RIGHTS RESERVED.
           </div>
           
           <div className="flex items-center gap-6">

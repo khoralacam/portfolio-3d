@@ -119,9 +119,9 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
       <div className="flex items-center justify-between text-xs tracking-[0.2em] font-mono text-neutral-500 uppercase">
         <span className="flex items-center gap-2">
           <span className="w-1.5 h-1.5 rounded-full bg-[#FFD600] animate-pulse" />
-          SYS.08 // SECURE_INIT
+          
         </span>
-        <span>KHORALACAM © 2026</span>
+        <span></span>
       </div>
 
       {/* Main Center Content Wrapper */}
@@ -157,7 +157,7 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
         <div className="w-full max-w-lg flex flex-col items-center gap-2.5 mt-3">
           <div className="flex items-center justify-between w-full font-mono text-xs text-neutral-400 px-1">
             <span className="uppercase tracking-[0.25em] text-[10px] text-neutral-500">
-              SYNCHRONIZING MODULES...
+              Loading....
             </span>
             <span
               ref={counterRef}
@@ -179,8 +179,8 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
 
       {/* Bottom Footer Agency Tag */}
       <div className="flex justify-between items-center text-[10px] font-mono text-neutral-600 uppercase tracking-widest">
-        <span>CREATIVE PORTFOLIO</span>
-        <span>SECURE CONNECTION</span>
+        <span></span>
+        <span></span>
       </div>
     </div>
   );

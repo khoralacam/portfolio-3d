@@ -3,11 +3,13 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "@/animations/gsapConfig";
 import Hero3DCanvas from "@/components/canvas/Hero3DCanvas";
-import { ArrowRight, Terminal } from "lucide-react";
+import { Terminal } from "lucide-react";
 
 export default function HeroSection() {
   const containerRef = useRef<HTMLElement>(null);
+  const starCanvasRef = useRef<HTMLCanvasElement>(null);
 
+  // GSAP Text Animation (Same as before)
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.from(".hero-anim", {
@@ -22,13 +24,107 @@ export default function HeroSection() {
     return () => ctx.revert();
   }, []);
 
+  // Professional Starfield with Subtle Glow & Twinkle
+  useEffect(() => {
+    const canvas = starCanvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let animationFrameId: number;
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    const handleResize = () => {
+      if (!canvas) return;
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    };
+    window.addEventListener("resize", handleResize);
+
+    // Thode bade aur layered stars (depth feel ke liye)
+    const numStars = 110;
+    const stars = Array.from({ length: numStars }, () => {
+      const radius = Math.random() * 2.1 + 0.8; // 0.8px se 2.9px tak (pehle se bada)
+      const isGold = Math.random() > 0.78;
+      return {
+        x: Math.random() * width,
+        y: Math.random() * height,
+        radius,
+        vy: -(radius * 0.14 + 0.08), // Bade stars thoda zyada drift karte hain (depth)
+        vx: (Math.random() - 0.5) * 0.08, // Bahut subtle horizontal drift
+        baseOpacity: Math.random() * 0.55 + 0.25,
+        twinkleSpeed: Math.random() * 0.015 + 0.005,
+        twinklePhase: Math.random() * Math.PI * 2,
+        isGold,
+      };
+    });
+
+    const renderStars = () => {
+      ctx.clearRect(0, 0, width, height);
+
+      stars.forEach((star) => {
+        star.y += star.vy;
+        star.x += star.vx;
+        star.twinklePhase += star.twinkleSpeed;
+
+        // Wrap around screen edges smoothly
+        if (star.y < -10) {
+          star.y = height + 10;
+          star.x = Math.random() * width;
+        }
+        if (star.x < -10) star.x = width + 10;
+        if (star.x > width + 10) star.x = -10;
+
+        // Smooth professional twinkle
+        const currentOpacity = Math.max(
+          0.08,
+          Math.min(0.95, star.baseOpacity + Math.sin(star.twinklePhase) * 0.22)
+        );
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+
+        if (star.isGold) {
+          ctx.fillStyle = `rgba(234, 179, 8, ${currentOpacity})`;
+          ctx.shadowColor = `rgba(234, 179, 8, ${currentOpacity * 0.8})`;
+          ctx.shadowBlur = star.radius * 5;
+        } else {
+          ctx.fillStyle = `rgba(245, 245, 245, ${currentOpacity * 0.85})`;
+          ctx.shadowColor = `rgba(255, 255, 255, ${currentOpacity * 0.5})`;
+          ctx.shadowBlur = star.radius * 3.5;
+        }
+
+        ctx.fill();
+        ctx.restore();
+      });
+
+      animationFrameId = requestAnimationFrame(renderStars);
+    };
+
+    renderStars();
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      cancelAnimationFrame(animationFrameId);
+    };
+  }, []);
+
   return (
     <section
       id="home"
       ref={containerRef}
       className="relative min-h-[calc(100vh-80px)] w-full flex items-center justify-center px-6 pt-10 pb-16 bg-[#0a0a0a] text-white overflow-hidden font-mono"
     >
-      <div className="max-w-[1500px] w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      {/* Background Moving Stars Canvas */}
+      <canvas
+        ref={starCanvasRef}
+        className="absolute inset-0 w-full h-full pointer-events-none z-0"
+      />
+
+      {/* Main Content (z-10 taaki stars ke upar rahe) */}
+      <div className="relative z-10 max-w-[1500px] w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         
         {/* Left Column: Content */}
         <div className="lg:col-span-7 space-y-8">
@@ -88,16 +184,9 @@ export default function HeroSection() {
 
         {/* Right Column: Three.js Holographic Viewport Frame */}
         <div className="lg:col-span-5 flex justify-center items-center">
-          <div className="relative w-full h-[480px] sm:h-[520px] rounded-xl border border-neutral-800 bg-neutral-950/80 p-4 flex flex-col justify-between shadow-2xl backdrop-blur-xl">
-            
+         
             {/* Top Viewport Header */}
-            <div className="flex items-center justify-between text-[11px] text-neutral-400 border-b border-neutral-900 pb-3">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-                <span className="text-neutral-200">RENDER: DYNAMIC_BUFFER</span>[cite: 4]
-              </div>
-              <span className="text-[#eab308]">LAT 37.7749° N // LNG 122.4194° W</span>[cite: 4]
-            </div>
+          
 
             {/* Three.js Canvas Container */}
             <div className="flex-1 w-full my-2">
@@ -105,24 +194,15 @@ export default function HeroSection() {
             </div>
 
             {/* Bottom Viewport Footer */}
-            <div className="pt-3 border-t border-neutral-900 text-[10px] text-neutral-500 flex items-center justify-between">
-              <span>VIEWPORT 01 // 3D PORTRAIT[cite: 4]</span>
-              <span className="text-[#eab308]">FPS: 60.00</span>[cite: 4]
-            </div>
-            <div className="text-[9px] text-neutral-600 mt-1">
-              [REPLACEABLE PERSONAL PORTRAIT MODULE // GLSL SHADER READY][cite: 4]
-            </div>
+          
 
-          </div>
+         
         </div>
 
       </div>
 
       {/* Scroll Indicator */}
-      <div className="absolute bottom-4 left-6 hidden xl:flex items-center gap-2 text-[10px] text-neutral-500">
-        <span className="w-1.5 h-1.5 rounded-full bg-[#eab308] animate-bounce" />
-        <span>SCROLL TO INITIALIZE RUNTIME</span>
-      </div>
+      
     </section>
   );
 }
